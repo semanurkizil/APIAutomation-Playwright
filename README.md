@@ -26,11 +26,9 @@ npx playwright show-report          # open the HTML report of the last run
 Run a single file or test:
 
 ```bash
-npx playwright test --project=api tests/spec/auth.spec.ts
-npx playwright test --project=api -g "without auth returns 403"
+npx playwright test tests/spec/auth.spec.ts
+npx playwright test -g "without auth returns 403"
 ```
-
-Always pass `--project=api` (the `test:api` script does this). A plain `npx playwright test` also runs the browser projects, which only contain Playwright's generated sample test (`tests/example.spec.ts`) and need `npx playwright install` first.
 
 ## What is tested
 
@@ -53,11 +51,10 @@ tests/
 │   ├── BaseApi.ts     #   shared auth header logic (token cookie / Basic / none)
 │   ├── AuthApi.ts     #   POST /auth, GET /ping
 │   └── BookingApi.ts  #   CRUD on /booking
-├── spec/              # Test specs (run by the "api" project)
+├── spec/              # Test specs
 ├── support/
 │   ├── fixtures.ts    # Custom fixtures injected into tests
 │   └── data.ts        # Types, admin credentials, booking factory
-└── example.spec.ts    # Playwright's generated browser sample (not part of the API suite)
 playwright.config.ts   # "api" project: base URL and JSON headers
 ```
 
